@@ -5,10 +5,15 @@ import requests
 import streamlit as st
 import json
 
-API_BASE_URL = os.getenv(
-    "AGENTFLOW_API_URL",
-    "http://localhost:8000",
-).rstrip("/")
+API_URL = os.getenv("AGENTFLOW_API_URL")
+
+if not API_URL:
+    try:
+        API_URL = st.secrets["AGENTFLOW_API_URL"]
+    except (KeyError, FileNotFoundError):
+        API_URL = "http://localhost:8000"
+
+API_URL = API_URL.rstrip("/")
 
 RESEARCH_ENDPOINT = f"{API_BASE_URL}/api/research"
 RESEARCH_STREAM_ENDPOINT = f"{API_BASE_URL}/api/research/stream"
