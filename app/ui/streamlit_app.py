@@ -5,18 +5,18 @@ import requests
 import streamlit as st
 import json
 
-API_URL = os.getenv("AGENTFLOW_API_URL")
+API_BASE_URL = os.getenv("AGENTFLOW_API_URL")
 
-if not API_URL:
+if not API_BASE_URL:
     try:
-        API_URL = st.secrets["AGENTFLOW_API_URL"]
+        API_BASE_URL = st.secrets["AGENTFLOW_API_URL"]
     except (KeyError, FileNotFoundError):
-        API_URL = "http://localhost:8000"
+        API_BASE_URL = "http://localhost:8000"
 
-API_URL = API_URL.rstrip("/")
+API_BASE_URL = API_BASE_URL.rstrip("/")
 
 RESEARCH_ENDPOINT = f"{API_BASE_URL}/api/research"
-RESEARCH_STREAM_ENDPOINT = f"{API_BASE_URL}/api/research/stream"
+STREAM_ENDPOINT = f"{API_BASE_URL}/api/research/stream"
 HEALTH_ENDPOINT = f"{API_BASE_URL}/api/health"
 
 st.set_page_config(
