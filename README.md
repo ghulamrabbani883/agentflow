@@ -172,7 +172,7 @@ Obtain API keys:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/agentflow.git
+git clone https://github.com/ghulamrabbani883/agentflow
 
 cd agentflow
 ```
@@ -398,36 +398,6 @@ The test suite covers:
 - Workflow termination and error handling.
 - FastAPI endpoints and request validation.
 
-## Deployment
-
-The intended deployment architecture separates the frontend and backend.
-
-| Component | Suggested Platform |
-|---|---|
-| FastAPI backend | Render |
-| Streamlit frontend | Streamlit Community Cloud |
-| Source control | GitHub |
-
-The Streamlit frontend should use the deployed FastAPI URL through the `AGENTFLOW_API_URL` environment variable or Streamlit secrets.
-
-Deployment URLs will be added here after successful deployment:
-
-- **Live Application:** Coming soon
-- **API:** Coming soon
-- **API Documentation:** Coming soon
-
-## Future Improvements
-
-- Persistent workflow checkpoints and resumable execution.
-- Authentication and API rate limiting.
-- Token usage tracking and cost optimization.
-- More resilient retry and provider fallback strategies.
-- Improved citation-to-claim verification.
-- Concurrent workflow execution.
-- Workflow observability and performance monitoring.
-- Additional search providers and LLM integrations.
-- Human-in-the-loop report approval.
-- Docker-based deployment.
 
 ## Engineering Decisions
 
@@ -453,19 +423,3 @@ A single generation pass may produce incomplete or weak reports. Iterative revie
 
 The frontend needs server-to-client progress updates. SSE provides a straightforward HTTP-based streaming approach without requiring a full-duplex WebSocket connection.
 
-## Author
-
-**YOUR NAME**
-
-Software Engineer | AI Engineering | Multi-Agent Systems
-
-- GitHub: https://github.com/YOUR_USERNAME
-- LinkedIn: YOUR_LINKEDIN_URL
-
-## License
-
-This project is licensed under the MIT License. See the `LICENSE` file for details.
-
----
-
-**AgentFlow — From research to insight, autonomously.**
